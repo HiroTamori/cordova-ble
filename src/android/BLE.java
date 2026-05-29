@@ -90,6 +90,9 @@ public class BLE extends CordovaPlugin implements LeScanCallback {
 		if(mScanCallbackContext != null) {
 			BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
 			a.stopLeScan(this);
+			PluginResult r = new PluginResult(PluginResult.Status.NO_RESULT);
+			r.setKeepCallback(false);
+			mScanCallbackContext.sendPluginResult(r);
 			mScanCallbackContext = null;
 		}
 		if(mGatt != null) {
@@ -189,12 +192,12 @@ public class BLE extends CordovaPlugin implements LeScanCallback {
 		BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
 		adapter.stopLeScan(this);
 		if(mScanCallbackContext != null) {
-	            PluginResult r = new PluginResult(PluginResult.Status.NO_RESULT); //// NO_RESULT should depend on the plugin spec
-            	    r.setKeepCallback(false);
-                    mScanCallbackContext.sendPluginResult(r); // Deque startScan callback context
-                    mScanCallbackContext = null;
-        	}
-        	callbackContext.success(); //// should depend on the plugin spec. 
+			PluginResult r = new PluginResult(PluginResult.Status.NO_RESULT);
+			r.setKeepCallback(false);
+			mScanCallbackContext.sendPluginResult(r);
+			mScanCallbackContext = null;
+		}
+		callbackContext.success();
 	}
 
 	private void connect(final CordovaArgs args, final CallbackContext callbackContext) {
@@ -437,6 +440,9 @@ public class BLE extends CordovaPlugin implements LeScanCallback {
 		BluetoothAdapter a = BluetoothAdapter.getDefaultAdapter();
 		if(mScanCallbackContext != null) {
 			a.stopLeScan(this);
+			PluginResult r = new PluginResult(PluginResult.Status.NO_RESULT);
+			r.setKeepCallback(false);
+			mScanCallbackContext.sendPluginResult(r);
 			mScanCallbackContext = null;
 		}
 		int state = a.getState();
